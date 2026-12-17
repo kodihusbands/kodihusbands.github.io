@@ -152,6 +152,7 @@ PROJECTS = [
                     ("yard-plan.jpg", "Rendered site plan", ""),
                     ("yard-sketch.jpg", "Line studies of the decks and studio", ""),
                     ("yard-studio.jpg", "Studio guest house", "wide"),
+                    ("yard-studio-front.jpg", "Studio front with planting", "wide"),
                 ],
             }
         ],
@@ -219,8 +220,10 @@ PROJECTS = [
                 "heading": "Views",
                 "text": "",
                 "images": [
+                    ("duplex-sunset.jpg", "Street at sunset", "wide"),
                     ("duplex-street.jpg", "Street view", ""),
                     ("duplex-patio.jpg", "Rear terrace", ""),
+                    ("duplex-lounge.jpg", "Backyard lounge", "wide"),
                 ],
             }
         ],
@@ -240,7 +243,7 @@ PROJECTS = [
             "I chose the Glass House for its landscape and its simple, carefully considered use of space. The study recreates the structure as faithfully as possible and focuses on low sun, foliage and reflections.",
         ],
         "sections": [
-            {"heading": "Views", "text": "", "images": [("glass-pool.jpg", "Pool and lawn at dusk", "wide")]},
+            {"heading": "Views", "text": "", "images": [("glass-pool.jpg", "Pool and lawn at dusk", "wide"), ("glass-interior.jpg", "Living area looking out to the autumn landscape", "wide")]},
         ],
     },
 ]
