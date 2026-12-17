@@ -10,7 +10,7 @@ E = html.escape
 
 SITE = {
     "name": "Kodi Husbands",
-    "role": "Design Coordinator · BIM · Architectural & Landscape Visualization",
+    "role": "Design Coordinator · BIM · Landscape & Architectural Design and Visualization",
     "location": "St. Philip, Barbados",
     "email": "kodiahusbands@gmail.com",
     "linkedin": "https://www.linkedin.com/in/kodi-husbands-26328a157/",
@@ -499,7 +499,7 @@ def index():
 <a class="btn ghost" href="{s['medium']}" target="_blank" rel="noopener">View more articles <span aria-hidden="true">&rarr;</span></a></div></div>
 </div></section>
 {contact('')}"""
-    return head(f"{s['name']} · Portfolio", "Portfolio of Kodi Husbands, design coordinator, BIM and architectural and landscape visualization, Barbados.", "", "glass-hero.jpg") + body + tail()
+    return head(f"{s['name']} · Portfolio", "Portfolio of Kodi Husbands, design coordinator, BIM, and landscape and architectural design and visualization, Barbados.", "", "glass-hero.jpg") + body + tail()
 
 
 def project(i, p):

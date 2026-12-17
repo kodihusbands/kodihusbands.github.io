@@ -225,7 +225,7 @@ CV_BODY = """
 
 def cv():
     s = SITE
-    top = (f'<h1>{E(s["name"])}</h1><div class="role">Design Coordinator · BIM · Landscape and architectural visualization</div>'
+    top = (f'<h1>{E(s["name"])}</h1><div class="role">Design Coordinator · BIM · Landscape and architectural design and visualization</div>'
            f'<div class="contact">{E(s["location"])} · <a href="mailto:{s["email"]}">{s["email"]}</a> · '
            f'<a href="https://kodihusbands.github.io">kodihusbands.github.io</a> · <a href="{s["linkedin"]}">LinkedIn</a></div>')
     return f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CV_CSS}</style></head><body>{top}{CV_BODY}</body></html>'
