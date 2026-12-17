@@ -56,6 +56,9 @@ PORTFOLIO_CSS = BASE + """
 .imgs img{max-width:100%;max-height:100%;object-fit:contain}
 .imgs figcaption{font-family:Inter,sans-serif;font-size:7.5pt;color:#6b6f6c;margin-top:3mm}
 .sechead{position:absolute;left:16mm;top:7mm;font-family:Inter,sans-serif;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:#1f6f6b}
+.rows{position:absolute;left:16mm;right:16mm;top:15mm;bottom:20mm;display:flex;flex-direction:column;justify-content:center;gap:5mm}
+.rows .row{display:flex;justify-content:center;gap:5mm}
+.rows figcaption{font-family:Inter,sans-serif;font-size:7pt;color:#6b6f6c;margin-top:1.5mm;height:4.5mm;overflow:hidden}
 .back{background:#18302e;color:#eef3f2;padding:26mm 18mm}
 .back h2{font-weight:400;font-size:40pt;line-height:1.02}
 .back .rule{background:#8fc2bc}
@@ -68,11 +71,55 @@ def folio(left, right):
     return f'<div class="folio"><span class="label">{E(left)}</span><span class="label">{E(right)}</span></div>'
 
 
+# Hand-tuned page layouts for the PDF: each page is a list of rows, each row a list of images.
+PRINT_LAYOUT = {
+    "private-residence": [
+        [["res-aerial.jpg", "res-living.jpg"], ["res-clay-aerial.jpg", "res-clay-living.jpg"]],
+        [["res-stair.jpg", "res-plans.jpg"]],
+        [["res-massing.jpg", "res-concept-ground.jpg"], ["res-concept-upper.jpg", "res-roofdeck.jpg"]],
+    ],
+    "bridgetown-alley": [
+        [["alley-axo.jpg", "alley-map.jpg"], ["alley-elev.jpg"], ["alley-hero.jpg"]],
+    ],
+}
+PRINT_SKIP = {"yard-studio-front.jpg"}
+PRINT_COVER = {"private-residence": "res-day.jpg"}
+
+
+def rows_page(p, n, rows):
+    from PIL import Image
+    caps = {f: (c, "plan" in cls) for sec in p["sections"] for f, c, cls in sec["images"]}
+    W, H, gap, caph = 265.0, 166.0, 5.0, 6.0  # mm
+    nat = []
+    for row in rows:
+        ar = [Image.open(ROOT / "img" / f).size for f in row]
+        ar = [w / h for w, h in ar]
+        nat.append((W - gap * (len(row) - 1)) / sum(ar))
+    avail = H - gap * (len(rows) - 1) - caph * len(rows)
+    k = min(1.0, avail / sum(nat))
+    html_rows = ""
+    for row, h in zip(rows, nat):
+        h *= k
+        figs = ""
+        for f in row:
+            w, hh = Image.open(ROOT / "img" / f).size
+            cap, plan = caps.get(f, ("", False))
+            figs += (f'<figure style="width:{h * w / hh:.1f}mm"><img src="{IMG}{f}" style="width:100%;height:{h:.1f}mm;object-fit:cover" alt="">'
+                     f'<figcaption>{E(cap)}</figcaption></figure>')
+        html_rows += f'<div class="row">{figs}</div>'
+    return (f'<div class="page"><div class="sechead">{E(p["title"])}</div><div class="rows">{html_rows}</div>'
+            f'{folio(p["title"], f"{n:02d}")}</div>')
+
+
 def image_pages(p, n):
+    if p["slug"] in PRINT_LAYOUT:
+        return [rows_page(p, n, rows) for rows in PRINT_LAYOUT[p["slug"]]]
     """Wide images get a page each; other images are paired two to a page."""
     pages, pending = [], []
     for sec in p["sections"]:
         for f, cap, cls in sec["images"]:
+            if f in PRINT_SKIP:
+                continue
             item = (f, cap, "plan" in cls, sec["heading"])
             if "wide" in cls:
                 pages.append([item])
@@ -113,7 +160,7 @@ def portfolio():
         pages.append(f"""<div class="page opener"><div class="txt"><div class="num">{n:02d}</div>
 <h2>{E(p['title'])}</h2><div class="label" style="margin-top:3mm">{E(p['kicker'])}</div><div class="rule"></div>
 <div class="intro">{intro}</div>{note}<dl>{meta}</dl></div>
-<div class="pic"><img src="{IMG}{p['cover']}" alt=""></div></div>""")
+<div class="pic"><img src="{IMG}{PRINT_COVER.get(p['slug'], p['cover'])}" alt=""></div></div>""")
         pages += image_pages(p, n)
     pages.append(f"""<div class="page back"><div class="label">Contact</div><div class="rule"></div>
 <h2>Open to design, BIM coordination<br>and green building roles.</h2>

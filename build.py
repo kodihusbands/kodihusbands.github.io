@@ -25,7 +25,7 @@ PROJECTS = [
         "slug": "private-residence",
         "title": "Private Residence",
         "kicker": "Residential design · Barbados · 2026",
-        "cover": "res-night.jpg",
+        "cover": "res-day.jpg",
         "card": "res-day.jpg",
         "summary": "A two-storey family home taken from concept to a budget-led revision, Revit documentation and visualization.",
         "meta": [
