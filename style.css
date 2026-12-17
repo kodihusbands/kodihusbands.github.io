@@ -67,7 +67,7 @@ section{padding:120px 0}
 .contact{background:#18302e;color:#eef3f2}
 .contact h2{font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1}
 .contact .rule{background:#8fc2bc}
-.contact .links{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:16px 48px;margin-top:48px}
+.contact .links{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 48px;margin-top:48px}
 .contact .label{color:#9fb7b4}
 .contact a{text-decoration:none;font-size:20px;border-bottom:1px solid rgba(255,255,255,.25)}
 footer{background:#18302e;color:#9fb7b4;font-family:var(--sans);font-size:12px;padding:0 0 40px}

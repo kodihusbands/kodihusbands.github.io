@@ -315,7 +315,7 @@ section{padding:120px 0}
 .contact{background:#18302e;color:#eef3f2}
 .contact h2{font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1}
 .contact .rule{background:#8fc2bc}
-.contact .links{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:16px 48px;margin-top:48px}
+.contact .links{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 48px;margin-top:48px}
 .contact .label{color:#9fb7b4}
 .contact a{text-decoration:none;font-size:20px;border-bottom:1px solid rgba(255,255,255,.25)}
 footer{background:#18302e;color:#9fb7b4;font-family:var(--sans);font-size:12px;padding:0 0 40px}
@@ -423,6 +423,8 @@ def contact(root):
 <div><div class="label">LinkedIn</div><a href="{s['linkedin']}" target="_blank" rel="noopener">Kodi Husbands</a></div>
 <div><div class="label">Writing</div><a href="{s['medium']}" target="_blank" rel="noopener">The Chattel Studio</a></div>
 <div><div class="label">Instagram</div><a href="{s['instagram']}" target="_blank" rel="noopener">@the.chattel</a></div>
+<div><div class="label">Portfolio</div><a href="{root}Kodi-Husbands-Portfolio.pdf" download>Download PDF</a></div>
+<div><div class="label">CV</div><a href="{root}Kodi-Husbands-CV.pdf" download>Download PDF</a></div>
 </div></div></section>
 <footer><div class="wrap">© 2026 Kodi Husbands · {s['location']}</div></footer>"""
 
@@ -459,12 +461,13 @@ def index():
 </div></div></section>
 
 <section id="work" style="padding-top:0"><div class="wrap">
-<div class="sec-head reveal"><div><div class="label">Selected work</div><div class="rule"></div><h2>Projects, 2022 to 2026</h2></div></div>
+<div class="sec-head reveal"><div><div class="label">Selected work</div><div class="rule"></div><h2>Projects, 2022 to 2026</h2></div>
+<a class="btn" href="Kodi-Husbands-Portfolio.pdf" download>Download portfolio (PDF)</a></div>
 <div class="grid">{cards}</div></div></section>
 
 <section class="exp" id="experience"><div class="wrap">
 <div class="sec-head reveal"><div><div class="label">Experience</div><div class="rule"></div><h2>Where I've worked</h2></div>
-<a class="btn" href="mailto:{s['email']}?subject=CV%20request">Request CV</a></div>
+<a class="btn" href="Kodi-Husbands-CV.pdf" download>Download CV (PDF)</a></div>
 <div class="jobs reveal">
 <div class="job"><div class="label">Apr 2025 to present</div><div><h3>Design Coordinator, Icon Construction Inc.</h3><ul>
 <li>Coordinate drawings, specifications and revisions between consultants, project managers and site teams across 10+ concurrent luxury residential projects.</li>
@@ -543,7 +546,7 @@ def main():
         (OUT / "work" / f"{p['slug']}.html").write_text(project(i, p))
 
     (OUT / ".nojekyll").write_text("")
-    (OUT / "README.md").write_text("# Kodi Husbands · Portfolio\n\nStatic site served by GitHub Pages. Edit `build.py` and run `python3 build.py` to regenerate.\n")
+    (OUT / "README.md").write_text("# Kodi Husbands · Portfolio\n\nStatic site served by GitHub Pages. Edit `build.py` and run `python3 build.py` to regenerate the pages, then `python3 print.py` to regenerate the portfolio and CV PDFs.\n")
     missing = [f for p in PROJECTS for f in [p["cover"], p["card"]] + [x[0] for s in p["sections"] for x in s["images"]]
                if not (OUT / "img" / f).exists()]
     print("missing:", missing)
