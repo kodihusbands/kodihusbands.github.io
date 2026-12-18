@@ -253,6 +253,9 @@ CSS = r"""
 :root{--bg:#f7f5f0;--ink:#1d1f1e;--muted:#6b6f6c;--line:#dcd8cf;--teal:#1f6f6b;--teal-soft:#e3eeec;
 --serif:'Crimson Pro',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--max:1240px}
 *{box-sizing:border-box;margin:0;padding:0}
+/* crosshair cursor */
+html,body,a,button,.card,.gallery figure,.lb{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g stroke='%23000' stroke-opacity='.55' stroke-width='4' stroke-linecap='square'><path d='M16 3v8M16 21v8M3 16h8M21 16h8'/></g><g stroke='%23fff' stroke-width='2' stroke-linecap='square'><path d='M16 3v8M16 21v8M3 16h8M21 16h8'/></g><circle cx='16' cy='16' r='1.5' fill='%23fff' stroke='%23000' stroke-opacity='.55'/></svg>") 16 16,crosshair}
+
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:auto}
