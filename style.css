@@ -63,7 +63,7 @@ section{padding:120px 0}
 /* research */
 .research{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
 .research a.btn,.btn{display:inline-block;margin-top:24px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--teal);color:var(--teal);padding:13px 22px;transition:background .2s,color .2s}
-.btn:hover{background:var(--teal);color:#fff}
+.btn:hover,.research a.btn:hover{background:var(--teal);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btns .btn{margin-top:0}
 .btn.ghost{border-color:transparent;padding-left:4px}.btn.ghost span{display:inline-block;transition:transform .2s}.btn.ghost:hover{background:none;color:var(--teal)}.btn.ghost:hover span{transform:translateX(5px)}
 /* contact */
