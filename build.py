@@ -395,6 +395,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});}
 """
 
 
+import hashlib
+CSS_VER = hashlib.md5(CSS.encode()).hexdigest()[:8]
+
+
 def head(title, desc, root, og_img):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -406,7 +410,7 @@ def head(title, desc, root, og_img):
 <meta property="og:image" content="{root}img/{og_img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}style.css?v={CSS_VER}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231f6f6b'/><text x='16' y='22' font-family='Georgia' font-size='16' fill='white' text-anchor='middle'>KH</text></svg>">
 </head><body>"""
 
